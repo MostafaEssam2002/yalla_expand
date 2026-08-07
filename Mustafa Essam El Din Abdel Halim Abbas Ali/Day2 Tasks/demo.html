@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debounce Demo</title>
+    
+</head>
+<body>
+    <div class="card">
+        <h1>Debounce Demo</h1>
+        <p>جرب تكتب في الحقول ولاحظ الفرق بين الاستدعاء المباشر والاستدعاء بعد تطبيق debounce.</p>
+
+        <div class="section">
+            <label for="normalInput">الحقل العادي</label>
+            <input type="text" id="normalInput" placeholder="Type here...">
+            <div class="row">
+                <b>Without Debounce:</b>
+                <span id="default"></span>
+            </div>
+            <div class="row count">
+                <span>Calls:</span>
+                <span id="normalCount">0</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <label for="debouncedInput">حقل debounce</label>
+            <input type="text" id="debouncedInput" placeholder="Type here...">
+            <div class="row">
+                <b>With Debounce:</b>
+                <span id="debounce"></span>
+            </div>
+            <div class="row count">
+                <span>Calls:</span>
+                <span id="debounceCount">0</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="debounce.js"></script>
+    <style>
+        :root {
+            --background: #0f172a;
+            --panel: rgba(255, 255, 255, 0.08);
+            --panel-border: rgba(255, 255, 255, 0.16);
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --accent: #60a5fa;
+            --accent-soft: rgba(96, 165, 250, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, #1e3a8a, #0f172a 55%);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.12), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            width: min(760px, 100%);
+            padding: 32px;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 24px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(18px);
+            z-index: 1;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(2rem, 2.4vw, 2.8rem);
+            letter-spacing: -0.04em;
+        }
+
+        p {
+            margin: 0 0 28px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .section {
+            display: grid;
+            gap: 18px;
+            padding: 22px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section + .section {
+            margin-top: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        input[type='text'] {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        input[type='text']:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 5px rgba(96, 165, 250, 0.16);
+            transform: translateY(-1px);
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .row b,
+        .row span {
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .count {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: #eff6ff;
+            font-weight: 600;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.12);
+            margin: 26px 0;
+        }
+
+        .footer {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+    </style>
+</body>
+</html>
